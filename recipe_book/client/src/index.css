@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass {
+    @apply bg-white/30 dark:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-lg;
+  }
+  
+  .glass-card {
+    @apply bg-white/40 dark:bg-black/40 backdrop-blur-lg border border-white/30 dark:border-white/10 shadow-xl rounded-2xl;
+  }
+  
+  .glass-input {
+    @apply bg-white/50 dark:bg-black/50 backdrop-blur-sm border border-white/40 dark:border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all;
+  }
+  
+  .glass-button {
+    @apply bg-primary/90 hover:bg-primary backdrop-blur-sm shadow-[0_0_15px_rgba(255,122,0,0.3)] hover:shadow-[0_0_25px_rgba(255,122,0,0.5)] text-white rounded-full transition-all duration-300;
+  }
+  /* Background Gradients */
+  .bg-gradient-light {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    background-attachment: fixed;
+  }
+  
+  .bg-gradient-dark {
+    background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Base styles to apply gradients based on theme */
+body {
+  @apply bg-gradient-light dark:bg-gradient-dark min-h-screen;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-600;
+}
