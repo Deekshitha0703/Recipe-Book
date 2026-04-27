@@ -1,225 +1,98 @@
-import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import api from '../services/api';
-import RecipeCard from '../components/RecipeCard';
-import { Filter, X } from 'lucide-react';
-
-const CATEGORIES = ['All', 'Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Desserts', 'Drinks', 'Healthy'];
+import { Link } from 'react-router-dom';
+import { ChefHat, Heart, PlusCircle, Star } from 'lucide-react';
 
 const Home = () => {
-  const [searchParams] = useSearchParams();
-  const initialSearchQuery = searchParams.get('search') || '';
-
-  const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  
-  // Filtering states
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [typeFilter, setTypeFilter] = useState(''); // 'veg' or 'non-veg'
-  const [timeFilter, setTimeFilter] = useState('');
-
-  const fetchRecipes = async () => {
-    setLoading(true);
-    try {
-      let url = '/recipes';
-      
-      if (initialSearchQuery) {
-        url = `/recipes/search?q=${initialSearchQuery}`;
-      } else if (activeCategory !== 'All' || typeFilter || timeFilter) {
-        const params = new URLSearchParams();
-        if (activeCategory !== 'All') params.append('category', activeCategory);
-        if (typeFilter) params.append('type', typeFilter);
-        if (timeFilter) params.append('maxTime', timeFilter);
-        url = `/recipes/filter?${params.toString()}`;
-      }
-
-      const response = await api.get(url);
-      setRecipes(response.data);
-    } catch (err) {
-      console.error('Error fetching recipes:', err);
-      setError('Failed to load recipes. Please try again later.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchRecipes();
-  }, [initialSearchQuery, activeCategory, typeFilter, timeFilter]);
-
-  const clearFilters = () => {
-    setActiveCategory('All');
-    setTypeFilter('');
-    setTimeFilter('');
-    setIsFilterOpen(false);
-  };
-
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col gap-16 pb-12 -mt-4 animate-[fadeIn_0.5s_ease-out]">
       {/* Hero Section */}
-      <section className="relative rounded-3xl overflow-hidden glass p-8 md:p-12 mb-12 flex flex-col md:flex-row items-center justify-between gap-8">
-        <div className="flex-1 space-y-6 z-10">
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-900 dark:text-white">
-            Discover Your Next <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-yellow-500">
-              Culinary Masterpiece
-            </span>
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-xl">
-            Explore thousands of recipes from creators around the world. Filter by category, dietary preference, or cooking time to find exactly what you're craving.
-          </p>
+      <section className="relative w-full rounded-[2.5rem] overflow-hidden min-h-[80vh] flex items-center justify-center p-6 md:p-12 lg:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+        {/* Background Image & Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2000&auto=format&fit=crop" 
+            alt="Delicious food background" 
+            className="w-full h-full object-cover scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/50 to-[#2a1205]/60 backdrop-blur-[2px]"></div>
         </div>
-        <div className="flex-1 w-full flex justify-center z-10 relative">
-          <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-white/20 shadow-2xl relative animate-[float_6s_ease-in-out_infinite]">
-            <img 
-              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop" 
-              alt="Healthy Food Bowl" 
-              className="w-full h-full object-cover"
-            />
+
+        {/* Hero Content */}
+        <div className="relative z-10 glass-card max-w-4xl w-full p-8 md:p-16 border-white/20 bg-black/30 backdrop-blur-xl text-center flex flex-col items-center">
+          <div className="inline-block px-4 py-1.5 rounded-full glass mb-6 border-white/10 text-white/90 text-sm font-semibold uppercase tracking-widest">
+            Welcome to
           </div>
-          {/* Decorative circles */}
-          <div className="absolute top-0 right-10 w-20 h-20 bg-primary/30 rounded-full blur-xl -z-10"></div>
-          <div className="absolute bottom-10 left-10 w-32 h-32 bg-yellow-400/20 rounded-full blur-xl -z-10"></div>
+          <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-4 tracking-tight drop-shadow-md">
+            NomNom<span className="text-[#FF7A00]">Hub</span>
+          </h1>
+          <p className="text-xl md:text-3xl text-[#FFE8C2] font-medium mb-6 italic drop-shadow-sm">
+            "Where Every Bite Tells a Story"
+          </p>
+          <p className="text-[#F5F5F5] text-lg md:text-xl max-w-2xl mb-10 leading-relaxed font-light">
+            Discover delicious recipes, save your favorites, and share your own culinary creations with the world.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
+            <Link 
+              to="/recipes" 
+              className="bg-[#FF7A00] hover:bg-[#ff8f29] text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 shadow-[0_0_20px_rgba(255,122,0,0.4)] hover:shadow-[0_0_30px_rgba(255,122,0,0.6)] flex items-center justify-center gap-3 w-full sm:w-auto"
+            >
+              <span className="text-2xl">🍽️</span> Explore Recipes
+            </Link>
+            <Link 
+              to="/add" 
+              className="glass px-8 py-4 rounded-full font-bold text-lg text-white transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-white/20 flex items-center justify-center gap-3 w-full sm:w-auto border-white/30"
+            >
+              <span className="text-2xl">➕</span> Add Recipe
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <div className="flex flex-col md:flex-row gap-8">
+      {/* Features Section */}
+      <section className="max-w-7xl mx-auto w-full px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Everything You Need</h2>
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Your ultimate companion for all things culinary. Cook, share, and enjoy.</p>
+        </div>
         
-        {/* Left Sidebar: Filters */}
-        <div className={`md:w-64 flex-shrink-0 ${isFilterOpen ? 'block' : 'hidden md:block'}`}>
-          <div className="glass-card p-6 sticky top-28">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-lg font-bold flex items-center gap-2">
-                <Filter className="w-5 h-5" /> Filters
-              </h2>
-              {isFilterOpen && (
-                <button onClick={() => setIsFilterOpen(false)} className="md:hidden text-gray-500">
-                  <X className="w-5 h-5" />
-                </button>
-              )}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Feature 1 */}
+          <div className="glass-card p-8 group hover:-translate-y-3 transition-all duration-300 hover:shadow-2xl hover:shadow-[#FF7A00]/20 cursor-default border-t border-l border-white/40 dark:border-white/10">
+            <div className="w-16 h-16 rounded-2xl bg-[#FF7A00]/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+              <ChefHat className="w-8 h-8 text-[#FF7A00]" />
             </div>
-
-            <div className="space-y-6">
-              {/* Type Filter */}
-              <div>
-                <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Dietary Type</h3>
-                <div className="space-y-2">
-                  <label className="flex items-center space-x-2 cursor-pointer">
-                    <input type="radio" name="type" checked={typeFilter === ''} onChange={() => setTypeFilter('')} className="text-primary focus:ring-primary" />
-                    <span>All</span>
-                  </label>
-                  <label className="flex items-center space-x-2 cursor-pointer">
-                    <input type="radio" name="type" checked={typeFilter === 'veg'} onChange={() => setTypeFilter('veg')} className="text-green-500 focus:ring-green-500" />
-                    <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-green-500"></div> Vegetarian</span>
-                  </label>
-                  <label className="flex items-center space-x-2 cursor-pointer">
-                    <input type="radio" name="type" checked={typeFilter === 'non-veg'} onChange={() => setTypeFilter('non-veg')} className="text-red-500 focus:ring-red-500" />
-                    <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-red-500"></div> Non-Veg</span>
-                  </label>
-                </div>
-              </div>
-
-              {/* Time Filter */}
-              <div>
-                <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Max Prep Time</h3>
-                <input 
-                  type="range" 
-                  min="10" 
-                  max="120" 
-                  step="10"
-                  value={timeFilter || 120} 
-                  onChange={(e) => setTimeFilter(e.target.value)}
-                  className="w-full accent-primary"
-                />
-                <div className="flex justify-between text-xs text-gray-500 mt-1">
-                  <span>10m</span>
-                  <span>{timeFilter ? `${timeFilter}m` : 'Any'}</span>
-                  <span>120m+</span>
-                </div>
-              </div>
-
-              {/* Clear Filters */}
-              {(typeFilter || timeFilter || activeCategory !== 'All') && (
-                <button 
-                  onClick={clearFilters}
-                  className="w-full py-2 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 rounded-xl transition-colors"
-                >
-                  Clear All Filters
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Area: Recipes Grid */}
-        <div className="flex-1">
-          
-          {/* Categories Tab Bar */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 hide-scrollbar">
-            <button 
-              className="md:hidden glass-button px-4 py-2 flex items-center gap-2 flex-shrink-0"
-              onClick={() => setIsFilterOpen(true)}
-            >
-              <Filter className="w-4 h-4" /> Filter
-            </button>
-            
-            {CATEGORIES.map(category => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2 rounded-full whitespace-nowrap transition-all flex-shrink-0 font-medium ${
-                  activeCategory === category
-                    ? 'bg-primary text-white shadow-lg'
-                    : 'glass hover:bg-white/50 dark:hover:bg-black/50 text-gray-700 dark:text-gray-300'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Explore Recipes</h3>
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">Browse a wide variety of dishes from master chefs and home cooks alike.</p>
           </div>
 
-          {initialSearchQuery && (
-            <div className="mb-6">
-              <h2 className="text-xl font-medium">Search results for: <span className="font-bold text-primary">"{initialSearchQuery}"</span></h2>
+          {/* Feature 2 */}
+          <div className="glass-card p-8 group hover:-translate-y-3 transition-all duration-300 hover:shadow-2xl hover:shadow-red-500/20 cursor-default border-t border-l border-white/40 dark:border-white/10">
+            <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
+              <Heart className="w-8 h-8 text-red-500" />
             </div>
-          )}
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Save Favorites</h3>
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">Keep your favorite recipes in one place for quick and easy access anytime.</p>
+          </div>
 
-          {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {[...Array(8)].map((_, i) => (
-                <div key={i} className="glass-card h-80 animate-pulse">
-                  <div className="h-48 bg-gray-300 dark:bg-gray-700 w-full"></div>
-                  <div className="p-4 space-y-3">
-                    <div className="h-6 bg-gray-300 dark:bg-gray-700 rounded w-3/4"></div>
-                    <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
-                    <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-1/2"></div>
-                  </div>
-                </div>
-              ))}
+          {/* Feature 3 */}
+          <div className="glass-card p-8 group hover:-translate-y-3 transition-all duration-300 hover:shadow-2xl hover:shadow-green-500/20 cursor-default border-t border-l border-white/40 dark:border-white/10">
+            <div className="w-16 h-16 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+              <PlusCircle className="w-8 h-8 text-green-500" />
             </div>
-          ) : error ? (
-            <div className="glass-card p-8 text-center text-red-500">
-              <p>{error}</p>
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Add Recipes</h3>
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">Share your own cooking creations and family secrets with the world.</p>
+          </div>
+
+          {/* Feature 4 */}
+          <div className="glass-card p-8 group hover:-translate-y-3 transition-all duration-300 hover:shadow-2xl hover:shadow-yellow-500/20 cursor-default border-t border-l border-white/40 dark:border-white/10">
+            <div className="w-16 h-16 rounded-2xl bg-yellow-400/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
+              <Star className="w-8 h-8 text-yellow-500" />
             </div>
-          ) : recipes.length === 0 ? (
-            <div className="glass p-12 text-center rounded-3xl">
-              <div className="text-6xl mb-4">🍽️</div>
-              <h3 className="text-2xl font-bold mb-2">No recipes found</h3>
-              <p className="text-gray-500 dark:text-gray-400">Try adjusting your search or filters to find what you're looking for.</p>
-              <button onClick={clearFilters} className="mt-6 text-primary hover:underline">Clear filters</button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {recipes.map((recipe) => (
-                <RecipeCard key={recipe._id} recipe={recipe} />
-              ))}
-            </div>
-          )}
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Rate & Review</h3>
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">Help others by rating recipes and sharing your experience in the kitchen.</p>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

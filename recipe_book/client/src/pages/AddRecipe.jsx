@@ -101,11 +101,11 @@ const AddRecipe = () => {
 
       if (id) {
         await api.put(`/recipes/${id}`, payload);
+        navigate(`/recipe/${id}`);
       } else {
         await api.post('/recipes', payload);
+        navigate('/dashboard');
       }
-      
-      navigate('/dashboard');
     } catch (err) {
       console.error(err);
       setError(err.response?.data?.message || 'Failed to save recipe');
@@ -131,11 +131,11 @@ const AddRecipe = () => {
           
           {/* Image Upload Section */}
           <div className="mb-8">
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Recipe Image</label>
+            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Recipe Image <span className="text-gray-400 font-normal">(Optional)</span></label>
             <ImageUpload 
               imageUrl={formData.imageUrl}
-              onImageUploaded={(url) => setFormData({ ...formData, imageUrl: url })}
-              onImageRemoved={() => setFormData({ ...formData, imageUrl: '' })}
+              onImageUploaded={(url) => setFormData(prev => ({ ...prev, imageUrl: url }))}
+              onImageRemoved={() => setFormData(prev => ({ ...prev, imageUrl: '' }))}
             />
           </div>
 

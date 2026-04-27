@@ -45,16 +45,21 @@ const ImageUpload = ({ imageUrl, onImageUploaded, onImageRemoved }) => {
       },
       (error) => {
         console.error('Upload failed:', error);
-        setError('Failed to upload image. Please try again.');
+        setError(`Upload failed: ${error.message}`);
         setUploading(false);
       },
-      () => {
-        // Upload completed successfully
-        getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
+      async () => {
+        try {
+          // Upload completed successfully, get the download URL using await
+          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
           onImageUploaded(downloadURL);
           setUploading(false);
           setProgress(0);
-        });
+        } catch (err) {
+          console.error('Failed to get download URL:', err);
+          setError('Failed to retrieve image URL. Please try again.');
+          setUploading(false);
+        }
       }
     );
   };
@@ -75,9 +80,9 @@ const ImageUpload = ({ imageUrl, onImageUploaded, onImageRemoved }) => {
 
       {imageUrl ? (
         <div className="relative rounded-2xl overflow-hidden aspect-video border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800">
-          <img 
-            src={imageUrl} 
-            alt="Recipe preview" 
+          <img
+            src={imageUrl}
+            alt="Recipe preview"
             className="w-full h-full object-cover"
           />
           <button
@@ -89,7 +94,7 @@ const ImageUpload = ({ imageUrl, onImageUploaded, onImageRemoved }) => {
           </button>
         </div>
       ) : (
-        <div 
+        <div
           onClick={triggerFileSelect}
           className={`
             border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer transition-all aspect-video
@@ -112,13 +117,13 @@ const ImageUpload = ({ imageUrl, onImageUploaded, onImageRemoved }) => {
           ) : (
             <div className="flex flex-col items-center text-gray-500 dark:text-gray-400">
               <UploadCloud className="w-12 h-12 mb-3 text-gray-400 dark:text-gray-500" />
-              <p className="font-medium mb-1">Click to upload recipe image</p>
+              <p className="font-medium mb-1">Click to upload recipe image (Optional)</p>
               <p className="text-xs">JPEG, PNG, GIF up to 5MB</p>
             </div>
           )}
         </div>
       )}
-      
+
       {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
     </div>
   );

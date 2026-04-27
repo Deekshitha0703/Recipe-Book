@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 
 // Pages
 import Home from './pages/Home';
+import Explore from './pages/Explore';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import AddRecipe from './pages/AddRecipe';
@@ -60,6 +61,7 @@ function App() {
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
+          <Route path="/recipes" element={<Explore />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/recipe/:id" element={<RecipeDetail />} />

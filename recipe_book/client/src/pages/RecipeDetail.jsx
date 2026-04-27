@@ -188,12 +188,12 @@ const RecipeDetail = () => {
               </div>
 
               {isOwner && (
-                <div className="flex space-x-2">
-                  <Link to={`/edit/${recipe._id}`} className="p-2 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-full transition-colors">
-                    <Edit className="w-5 h-5" />
+                <div className="flex space-x-3">
+                  <Link to={`/edit/${recipe._id}`} className="flex items-center px-4 py-2 bg-blue-100 text-blue-600 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 dark:text-blue-400 rounded-xl transition-colors font-medium">
+                    <Edit className="w-4 h-4 mr-2" /> Edit Recipe
                   </Link>
-                  <button onClick={handleDelete} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-full transition-colors">
-                    <Trash2 className="w-5 h-5" />
+                  <button onClick={handleDelete} className="flex items-center px-4 py-2 bg-red-100 text-red-600 hover:bg-red-200 dark:bg-red-900/30 dark:hover:bg-red-900/50 dark:text-red-400 rounded-xl transition-colors font-medium">
+                    <Trash2 className="w-4 h-4 mr-2" /> Delete
                   </button>
                 </div>
               )}
